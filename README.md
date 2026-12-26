@@ -29,9 +29,9 @@ When people see a generic *"Please donate"* button, it is hard to picture what t
 
 ## What You Can Try in the Live App
 
-* **1. Sponsor At-Risk Pets:** Browse 12 real higher-risk sample listings from the dataset, filter by dogs or cats, sort by risk or potential shift, and open any pet's interactive sponsorship simulator.
+* **1. Sponsor At-Risk Pets:** Browse 12 real higher-risk sample listings from the dataset, filter by dogs or cats, sort by risk or potential shift, and open any pet's interactive sponsorship simulator (or preview the drop-in **PetFinder.my Embeddable Widget** via `PetFinder.my Embed` / `?widget=1`, and reset anytime via **Reset Demo State**).
 * **2. Rescuer Listing Optimizer:** Enter details for any brand-new pet listing and see its estimated long-stay risk, local calculation speed (in milliseconds), and suggested improvements. You can also publish a test listing straight into the demo feed.
-* **3. Safeguards, Costs & Model Card:** Adjust interactive sliders for monthly visitors, donor conversion, and average gift size to explore illustrative fundraising budgets alongside the model's validation summary and limits.
+* **3. Safeguards, Costs & Model Card:** Adjust interactive sliders for monthly visitors, donor conversion, and average gift size to explore illustrative fundraising budgets alongside pure-SVG counterfactual/age-risk charts, the model's validation summary, and honest limits.
 
 ---
 
@@ -39,10 +39,10 @@ When people see a generic *"Please donate"* button, it is hard to picture what t
 
 Many AI fundraising apps rely on expensive servers or paid AI APIs that small shelters cannot afford to keep running.
 
-Instead, **FurFund AI** packs its trained LightGBM model into a tiny file (`furfund_model.json`, **267.8 KB**, **220 decision trees**, **37 simple signals**). Your browser downloads it once and runs every prediction directly on your own phone or laptop—no backend server, no GPU, and no per-request API fee.
+Instead, **FurFund AI** packs its trained LightGBM model into a tiny file (`furfund_model.json`, **273.6 KB**, **220 decision trees**, **37 simple signals**). Your browser downloads it once and runs every prediction directly on your own phone or laptop—no backend server, no GPU, and no per-request API fee.
 
 * **Demo hosting:** Runs as static files on GitHub Pages (suitable for this free, non-commercial open-source demo). For commercial production use, the same files can move to a static CDN like Cloudflare Pages.
-* **Illustrative math at 1,000 monthly visitors:** Each uncached visit downloads roughly ~0.3 MB total (~0.3 GB/month for 1,000 visitors). If 3% of visitors sponsored an average RM 30 gift (an assumption that still needs real-world pilot testing), that would be **RM 900 gross** (about **RM 873** after an illustrative ~3% payment gateway fee)—with near-zero inference cost.
+* **Illustrative math at 1,000 monthly visitors:** Each uncached visit downloads roughly ~0.35 MB total (~0.35 GB/month for 1,000 visitors). If 3% of visitors sponsored an average RM 30 gift (an assumption that still needs real-world pilot testing), that would be **RM 900 gross** (about **RM 873** after an illustrative ~3% payment gateway fee)—with near-zero inference cost.
 
 ---
 
@@ -108,7 +108,7 @@ Starting from an average estimated risk of **58.5%**:
 ## Files in This Repository
 
 * `index.html` — Complete self-contained web app (HTML, CSS, and local JavaScript inference engine—no external libraries required).
-* `furfund_model.json` — Compact exported LightGBM model (267.8 KB, 220 trees) plus 12 sample listings.
+* `furfund_model.json` — Compact exported LightGBM model (273.6 KB, 220 trees) plus 12 sample listings.
 * `README.md` — Plain-language project overview.
 * `LICENSE` — MIT License.
 
