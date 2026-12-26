@@ -1279,7 +1279,7 @@
         if (sp) {
           confirmBtn.disabled = true;
           confirmBtn.className = "btn btn-disabled";
-          confirmBtn.textContent = `✓ Sponsored (RM ${num(sp.amount)} • Demo)`;
+          confirmBtn.textContent = "✓ Simulated Sponsorship Recorded";
           [optPhoto, optVet, optStory, humanCheck].forEach(el => { el.disabled = true; });
           ["lblOptPhoto", "lblOptVet", "lblOptStory"].forEach(id => {
             document.getElementById(id).classList.add("disabled");
@@ -1321,12 +1321,27 @@
         optStory.checked = true;
 
         syncModalSponsorState(pet);
-        updateModalSimulation();
+        if (SPONSORED[pet.id]) {
+          const base = predictPetRisk(pet).prob;
+          const tier = riskTier(base);
+          document.getElementById("modalRiskText").textContent = `${(base * 100).toFixed(1)}%`;
+          const bar = document.getElementById("modalBar");
+          bar.className = `bar-fill ${tier.cls}`;
+          bar.style.width = `${Math.min(100, Math.round(base * 100))}%`;
+          document.getElementById("modalImpactText").textContent = "This pet has already been sponsored in this demo session.";
+          document.getElementById("modalImpactText").style.color = "var(--ok)";
+        } else {
+          updateModalSimulation();
+        }
         document.getElementById("sponsorModal").classList.add("open");
       }
 
       function updateModalSimulation() {
         if (!ACTIVE_PET || !MODEL) return;
+        if (SPONSORED[ACTIVE_PET.id]) {
+          syncModalSponsorState(ACTIVE_PET);
+          return;
+        }
         const usePhoto = document.getElementById("optPhoto").checked && !document.getElementById("optPhoto").disabled;
         const useVet = document.getElementById("optVet").checked && !document.getElementById("optVet").disabled;
         const useStory = document.getElementById("optStory").checked;
@@ -1356,13 +1371,15 @@
           impactEl.style.color = "var(--muted)";
         }
 
-        if (!SPONSORED[ACTIVE_PET.id]) {
-          document.getElementById("confirmSponsorBtn").textContent = `Complete Simulated Sponsorship (RM ${cost})`;
-        }
+        document.getElementById("confirmSponsorBtn").textContent = `Complete Simulated Sponsorship (RM ${cost})`;
       }
 
       document.getElementById("confirmSponsorBtn").addEventListener("click", () => {
         if (!ACTIVE_PET) return;
+        if (SPONSORED[ACTIVE_PET.id]) {
+          syncModalSponsorState(ACTIVE_PET);
+          return;
+        }
         if (!document.getElementById("humanCheck").checked) {
           document.getElementById("modalReceipt").innerHTML = `<div class="caveat">Please tick the bot-check confirmation box above.</div>`;
           return;
