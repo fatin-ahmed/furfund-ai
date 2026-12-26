@@ -29,9 +29,9 @@ When people see a generic *"Please donate"* button, it is hard to picture what t
 
 ## What You Can Try in the Live App
 
-* **1. Sponsor At-Risk Pets:** Browse 12 real higher-risk sample listings from the dataset, filter by dogs or cats, sort by risk or potential shift, and open any pet's interactive sponsorship simulator.
+* **1. Sponsor At-Risk Pets:** Browse 12 real higher-risk sample listings from the dataset, filter by dogs or cats, sort by risk or potential shift, and open any pet's interactive sponsorship simulator (or preview the drop-in **PetFinder.my Embeddable Widget** via `PetFinder.my Embed` / `?widget=1`, and reset anytime via **Reset Demo State**).
 * **2. Rescuer Listing Optimizer:** Enter details for any brand-new pet listing and see its estimated long-stay risk, local calculation speed (in milliseconds), and suggested improvements. You can also publish a test listing straight into the demo feed.
-* **3. Safeguards, Costs & Model Card:** Adjust interactive sliders for monthly visitors, donor conversion, and average gift size to explore illustrative fundraising budgets alongside the model's validation summary and limits.
+* **3. Safeguards, Costs & Model Card:** Adjust interactive sliders for monthly visitors, donor conversion, and average gift size to explore illustrative fundraising budgets alongside pure-SVG counterfactual/age-risk charts, the model's validation summary, and honest limits.
 
 ---
 

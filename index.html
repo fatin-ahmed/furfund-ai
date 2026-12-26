@@ -1234,6 +1234,9 @@
       }
 
       function applySimulatedSponsorship(pet, usePhoto, useVet, useStory, payMethod) {
+        if (SPONSORED[pet.id]) {
+          return { error: "This pet has already been sponsored in this demo session." };
+        }
         const now = Date.now();
         if (now - LAST_ACTION_MS < 3000) {
           return { error: "Rate limit active: please wait 3 seconds between simulated submissions." };
@@ -1266,6 +1269,31 @@
         };
       }
 
+      function syncModalSponsorState(pet) {
+        const sp = pet ? SPONSORED[pet.id] : null;
+        const confirmBtn = document.getElementById("confirmSponsorBtn");
+        const optPhoto = document.getElementById("optPhoto");
+        const optVet = document.getElementById("optVet");
+        const optStory = document.getElementById("optStory");
+        const humanCheck = document.getElementById("humanCheck");
+        if (sp) {
+          confirmBtn.disabled = true;
+          confirmBtn.className = "btn btn-disabled";
+          confirmBtn.textContent = `✓ Sponsored (RM ${num(sp.amount)} • Demo)`;
+          [optPhoto, optVet, optStory, humanCheck].forEach(el => { el.disabled = true; });
+          ["lblOptPhoto", "lblOptVet", "lblOptStory"].forEach(id => {
+            document.getElementById(id).classList.add("disabled");
+          });
+          return true;
+        }
+        confirmBtn.disabled = false;
+        confirmBtn.className = "btn btn-primary";
+        humanCheck.disabled = false;
+        optStory.disabled = false;
+        document.getElementById("lblOptStory").classList.remove("disabled");
+        return false;
+      }
+
       // MODAL LOGIC
       function openSponsorModal(pet) {
         ACTIVE_PET = pet;
@@ -1292,6 +1320,7 @@
 
         optStory.checked = true;
 
+        syncModalSponsorState(pet);
         updateModalSimulation();
         document.getElementById("sponsorModal").classList.add("open");
       }
@@ -1327,7 +1356,9 @@
           impactEl.style.color = "var(--muted)";
         }
 
-        document.getElementById("confirmSponsorBtn").textContent = `Complete Simulated Sponsorship (RM ${cost})`;
+        if (!SPONSORED[ACTIVE_PET.id]) {
+          document.getElementById("confirmSponsorBtn").textContent = `Complete Simulated Sponsorship (RM ${cost})`;
+        }
       }
 
       document.getElementById("confirmSponsorBtn").addEventListener("click", () => {
@@ -1342,9 +1373,11 @@
         const res = applySimulatedSponsorship(ACTIVE_PET, usePhoto, useVet, useStory, PAY_METHOD);
         if (res.error) {
           document.getElementById("modalReceipt").innerHTML = `<div class="caveat">${escapeHtml(res.error)}</div>`;
+          syncModalSponsorState(ACTIVE_PET);
           return;
         }
         document.getElementById("modalReceipt").innerHTML = res.html;
+        syncModalSponsorState(ACTIVE_PET);
       });
 
       ["optPhoto", "optVet", "optStory"].forEach(id => {
